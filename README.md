@@ -4,7 +4,6 @@ Tells you what a bash command will do before you run it. Made for AI agents that
 
 ```
 pip install shellproof
-npm install shellproof
 ```
 
 ```python
@@ -20,6 +19,8 @@ r.effects[0].kind       # 'delete'
 r = shellproof.check("$(echo rm) -rf /")
 r.verdict, r.reason     # ('ask', 'program name is computed at run time')
 ```
+
+From JavaScript (the npm package isn't published yet):
 
 ```js
 import { check } from "shellproof";
