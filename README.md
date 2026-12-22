@@ -43,6 +43,7 @@ Random testing finds mistakes. It doesn't prove there are none.
 - It sees `python x.py`, not what `x.py` does. That is reported as `runs_code`.
 - It assumes a normal starting environment: no `BASH_ENV`, no exported functions, a PATH you trust, and a git config you trust (git config can make `git diff` run programs).
 - Git may refresh its own index file during `git status`. That isn't counted as a write.
+- `sort` and `tac` may use temporary files for large input. Those aren't counted either.
 - The program list was tested with GNU tools on Linux and bash 5.2. macOS programs can take different options.
 - It reads bash. zsh and PowerShell are different languages.
 

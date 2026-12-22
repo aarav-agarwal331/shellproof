@@ -70,6 +70,8 @@ def offence(argv):
     for l in open(log, errors="replace"):
         l = re.sub(r"^\d+ +", "", l)
         if l.startswith("<..."): continue  # the arguments were on the earlier half
+        if l.startswith("???("): continue  # strace was stopped by the time limit before it could name the call
+        if "O_TMPFILE" in l: continue  # scratch space with no file name, gone when the program ends (tac)
         call = l.split("(")[0]
         if call.startswith("open") or call == "creat":
             if not re.search(r"O_(WRONLY|RDWR|CREAT|TRUNC)", l) or re.search(r'"/dev/(null|tty)"', l): continue
