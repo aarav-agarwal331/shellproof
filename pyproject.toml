@@ -1,0 +1,22 @@
+[build-system]
+requires = ["maturin>=1.9,<2"]
+build-backend = "maturin"
+
+[project]
+name = "shellproof"
+description = "Tells you what a bash command will do before you run it"
+readme = "README.md"
+requires-python = ">=3.9"
+license = "MIT"
+license-files = ["LICENSE"]
+dynamic = ["version"]
+keywords = ["bash", "shell", "agents", "security", "parser"]
+classifiers = ["Development Status :: 3 - Alpha", "Programming Language :: Rust", "Topic :: Security"]
+
+[project.urls]
+Homepage = "https://github.com/aarav-agarwal331/shellproof"
+
+[tool.maturin]
+manifest-path = "crates/python/Cargo.toml"
+python-source = "crates/python/python"
+module-name = "shellproof._shellproof"

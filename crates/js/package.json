@@ -1,0 +1,16 @@
+{
+  "name": "shellproof",
+  "version": "0.1.0",
+  "description": "Tells you what a bash command will do before you run it",
+  "license": "MIT",
+  "type": "module",
+  "exports": { ".": { "types": "./index.d.ts", "default": "./index.js" } },
+  "files": ["index.js", "index.d.ts", "shellproof.wasm"],
+  "engines": { "node": ">=18" },
+  "repository": { "type": "git", "url": "git+https://github.com/aarav-agarwal331/shellproof.git" },
+  "keywords": ["bash", "shell", "agents", "security", "parser"],
+  "scripts": {
+    "build": "cargo build --release -p shellproof-js --target wasm32-unknown-unknown && cp ../../target/wasm32-unknown-unknown/release/shellproof_js.wasm shellproof.wasm",
+    "test": "node --test"
+  }
+}

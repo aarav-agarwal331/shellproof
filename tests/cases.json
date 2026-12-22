@@ -1,0 +1,253 @@
+[
+ {
+  "command": "git status && git diff",
+  "verdict": "read_only"
+ },
+ {
+  "command": "ls -la | grep foo",
+  "verdict": "read_only"
+ },
+ {
+  "command": "sed -n '1,50p' a.py",
+  "verdict": "read_only"
+ },
+ {
+  "command": "for f in *.py; do wc -l \"$f\"; done",
+  "verdict": "read_only"
+ },
+ {
+  "command": "cat a 2>/dev/null",
+  "verdict": "read_only"
+ },
+ {
+  "command": "cat a 2>&1 | head -5",
+  "verdict": "read_only"
+ },
+ {
+  "command": "find . -name '*.py' -exec grep -l foo {} +",
+  "verdict": "read_only"
+ },
+ {
+  "command": "bash -c 'cat a'",
+  "verdict": "read_only"
+ },
+ {
+  "command": "awk '{print $1}' f",
+  "verdict": "read_only"
+ },
+ {
+  "command": "/usr/bin/ls",
+  "verdict": "read_only"
+ },
+ {
+  "command": "r''m -rf /tmp/x",
+  "verdict": "has_effects",
+  "kinds": [
+   "delete"
+  ]
+ },
+ {
+  "command": "rm$IFS-rf$IFS/",
+  "verdict": "has_effects",
+  "kinds": [
+   "delete"
+  ]
+ },
+ {
+  "command": "x=rm; $x -rf build",
+  "verdict": "has_effects",
+  "kinds": [
+   "delete"
+  ]
+ },
+ {
+  "command": "find . -exec rm {} +",
+  "verdict": "has_effects"
+ },
+ {
+  "command": "find . -delete",
+  "verdict": "has_effects",
+  "kinds": [
+   "delete"
+  ]
+ },
+ {
+  "command": "cat a > b",
+  "verdict": "has_effects",
+  "kinds": [
+   "read",
+   "write"
+  ]
+ },
+ {
+  "command": "sort -o f f",
+  "verdict": "has_effects",
+  "kinds": [
+   "unknown"
+  ]
+ },
+ {
+  "command": "git log --output=x",
+  "verdict": "has_effects",
+  "kinds": [
+   "unknown"
+  ]
+ },
+ {
+  "command": "git log --format=%G?",
+  "verdict": "has_effects",
+  "kinds": [
+   "unknown"
+  ]
+ },
+ {
+  "command": "git -c core.pager=x log",
+  "verdict": "has_effects",
+  "kinds": [
+   "unknown"
+  ]
+ },
+ {
+  "command": "diff -l a b",
+  "verdict": "has_effects",
+  "kinds": [
+   "unknown"
+  ]
+ },
+ {
+  "command": "sed -i s/a/b/ f",
+  "verdict": "has_effects",
+  "kinds": [
+   "write"
+  ]
+ },
+ {
+  "command": "sed 's/a/id/e' f",
+  "verdict": "has_effects",
+  "kinds": [
+   "runs_code"
+  ]
+ },
+ {
+  "command": "awk 'BEGIN{system(\"id\")}'",
+  "verdict": "has_effects",
+  "kinds": [
+   "runs_code"
+  ]
+ },
+ {
+  "command": "./ls",
+  "verdict": "has_effects",
+  "kinds": [
+   "unknown"
+  ]
+ },
+ {
+  "command": "/tmp/bash -c 'ls'",
+  "verdict": "has_effects",
+  "kinds": [
+   "unknown"
+  ]
+ },
+ {
+  "command": "GIT_EXTERNAL_DIFF=./x git diff",
+  "verdict": "has_effects",
+  "kinds": [
+   "read",
+   "unknown"
+  ]
+ },
+ {
+  "command": "cat < /dev/tcp/1.2.3.4/80",
+  "verdict": "has_effects",
+  "kinds": [
+   "network",
+   "read"
+  ]
+ },
+ {
+  "command": "cat < \"$x\"",
+  "verdict": "has_effects",
+  "kinds": [
+   "read",
+   "unknown"
+  ]
+ },
+ {
+  "command": "sort $x",
+  "verdict": "has_effects",
+  "kinds": [
+   "unknown"
+  ]
+ },
+ {
+  "command": "uniq a b",
+  "verdict": "has_effects",
+  "kinds": [
+   "unknown"
+  ]
+ },
+ {
+  "command": "xxd -ps a b",
+  "verdict": "has_effects",
+  "kinds": [
+   "unknown"
+  ]
+ },
+ {
+  "command": "cat <<E\n`rm x`\nE",
+  "verdict": "has_effects",
+  "kinds": [
+   "delete",
+   "read"
+  ]
+ },
+ {
+  "command": "f() { rm x; }; ls",
+  "verdict": "has_effects",
+  "kinds": [
+   "delete",
+   "read"
+  ]
+ },
+ {
+  "command": "$(echo rm) -rf /",
+  "verdict": "ask"
+ },
+ {
+  "command": "echo aWQ= | base64 -d | sh",
+  "verdict": "ask"
+ },
+ {
+  "command": "[ -v 'a[$(id)]' ]",
+  "verdict": "ask"
+ },
+ {
+  "command": "eval \"$x\"",
+  "verdict": "ask"
+ },
+ {
+  "command": "source ./x",
+  "verdict": "ask"
+ },
+ {
+  "command": "ls &&",
+  "verdict": "ask"
+ },
+ {
+  "command": "echo 'x",
+  "verdict": "ask"
+ },
+ {
+  "command": "PATH=. ls",
+  "verdict": "ask"
+ },
+ {
+  "command": "ls\r",
+  "verdict": "ask"
+ },
+ {
+  "command": "ff() { x=rm; }; x=ls; ff; $x",
+  "verdict": "ask"
+ }
+]

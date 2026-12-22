@@ -1,0 +1,38 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.13"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 22
+      - run: rustup target add wasm32-unknown-unknown
+      - run: cargo test --release
+      - run: pip install pytest . && pytest crates/python/tests
+      - run: npm run build && npm test
+        shell: bash
+        working-directory: crates/js
+  compare-with-bash:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y strace jq ripgrep gawk tree xxd
+      - run: python3 -m venv /tmp/venv && /tmp/venv/bin/pip install bashlex tree-sitter tree-sitter-bash
+      - run: cargo build --release
+      - run: chmod a+x "$HOME" && sudo env PATH="$PATH" HOME="$HOME" PYTHON=/tmp/venv/bin/python fuzz/commands.sh "$GITHUB_RUN_NUMBER" 60
+      - run: sudo env PATH="$PATH" HOME="$HOME" fuzz/effects.sh "$GITHUB_RUN_NUMBER" 60
