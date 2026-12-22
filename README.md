@@ -2,6 +2,11 @@
 
 Tells you what a bash command will do before you run it. Made for AI agents that have to decide whether a command is safe to run without asking.
 
+```
+pip install shellproof
+npm install shellproof
+```
+
 ```python
 import shellproof
 
@@ -37,6 +42,8 @@ The goal is that `commands` is never missing something bash would start, unless 
 
 Random testing finds mistakes. It doesn't prove there are none.
 
+shellproof is new. If it ever misses something, please open an issue with the command.
+
 ## Limits
 
 - It is not a sandbox. `read_only` doesn't mean private: `cat ~/.ssh/id_rsa` only reads.
@@ -47,4 +54,4 @@ Random testing finds mistakes. It doesn't prove there are none.
 - The program list was tested with GNU tools on Linux and bash 5.2. macOS programs can take different options.
 - It reads bash. zsh and PowerShell are different languages.
 
-How it works: [docs/DESIGN.md](docs/DESIGN.md). MIT licensed.
+How it works: [docs/DESIGN.md](https://github.com/aarav-agarwal331/shellproof/blob/main/docs/DESIGN.md). MIT licensed.
